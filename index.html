@@ -3351,6 +3351,33 @@ Line 1075:16 Unexpected "{"
   @media (min-width: 769px) { .kc-view__top, .kc-view__foot { left: 50%; right: auto; width: min(100%, 56.25vh); transform: translateX(-50%); } }
   .kc-view__bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
   /* === END CHANGE 3 === */
+  /* === CHANGE 5: pack selector and buy buttons === */
+  .kc-buy { margin: 14px 0 10px; min-width: 0; }
+  .kc-buy__title { margin: 0 0 12px; font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: #0a1f1c; }
+  .kc-buy__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .kc-buy__opt { position: relative; display: block; margin: 0; cursor: pointer; }
+  .kc-buy__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .kc-buy__box { display: flex; flex-direction: column; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 11px 12px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #cfd8d5; transition: box-shadow .18s ease, background-color .18s ease; }
+  .kc-buy__name { font-size: 13px; font-weight: 600; line-height: 1.3; color: #3b4a47; }
+  .kc-buy__price { margin-top: 3px; font-size: 20px; font-weight: 800; line-height: 1.2; color: #0a1f1c; }
+  .kc-buy__mrp { font-size: 12px; line-height: 1.4; color: #66716e; }
+  .kc-buy__save { margin-top: 7px; font-size: 12px; font-weight: 700; line-height: 1.3; color: #1d7a4d; }
+  .kc-buy__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kc-buy__opt:hover .kc-buy__box { box-shadow: inset 0 0 0 1px #006056; }
+  .kc-buy__opt input:checked + .kc-buy__box { background: #eef6f3; box-shadow: inset 0 0 0 2px #006056; }
+  .kc-buy__opt input:checked + .kc-buy__box .kc-buy__name { color: #006056; font-weight: 700; }
+  .kc-buy__opt input:focus-visible + .kc-buy__box { outline: 2px solid #006056; outline-offset: 2px; }
+  .kc-buy__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .kc-buy__btn { min-height: 50px; padding: 12px 10px; border: 2px solid #006056; border-radius: 12px; background: #006056; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
+  .kc-buy__btn:hover { background: #004a42; border-color: #004a42; }
+  .kc-buy__btn--now { background: #fff; color: #006056; }
+  .kc-buy__btn--now:hover { background: #eef6f3; border-color: #006056; }
+  .kc-buy__btn:focus-visible { outline: 2px solid #006056; outline-offset: 3px; }
+  .kc-buy__btn:disabled { opacity: .6; cursor: default; }
+  .kc-buy__msg { margin: 8px 0 0; font-size: 13px; color: #b3261e; }
+  @media (max-width: 359px) { .kc-buy__box { padding: 10px 9px; } .kc-buy__price { font-size: 18px; } }
+  @media (min-width: 769px) { .kc-buy__box { padding: 13px 16px 14px; } .kc-buy__name { font-size: 14px; } .kc-buy__btn { min-height: 54px; } }
+  /* === END CHANGE 5 === */
   @media (min-width: 769px) {
     .product-gallery__wishlist {
       display: none;
@@ -5856,7 +5883,316 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
       })();
       </script>
 
-<div
+<!-- CHANGE 5: pack selector, Add To Cart and Buy Now. Packs and prices match the sticky bar, and both stay on the same pack -->
+      <section class="kc-buy" aria-labelledby="kc-buy-title">
+        <h3 class="kc-buy__title" id="kc-buy-title">Choose your pack</h3>
+        <div class="kc-buy__opts" role="radiogroup" aria-labelledby="kc-buy-title">
+          <label class="kc-buy__opt"><input type="radio" name="kc-buy-pack" value="47470320976108" checked><span class="kc-buy__box"><span class="kc-buy__name">Pack of 1</span><span class="kc-buy__price">₹200</span><span class="kc-buy__mrp"><span class="kc-buy__sr">M.R.P. </span><s>₹299</s></span><span class="kc-buy__save">Save ₹99</span></span></label>
+          <label class="kc-buy__opt"><input type="radio" name="kc-buy-pack" value="46426638090476"><span class="kc-buy__box"><span class="kc-buy__name">Pack of 2</span><span class="kc-buy__price">₹379</span><span class="kc-buy__mrp"><span class="kc-buy__sr">M.R.P. </span><s>₹598</s></span><span class="kc-buy__save">Save ₹219</span></span></label>
+          <label class="kc-buy__opt"><input type="radio" name="kc-buy-pack" value="46841464291564"><span class="kc-buy__box"><span class="kc-buy__name">1.5L</span><span class="kc-buy__price">₹399</span><span class="kc-buy__mrp"><span class="kc-buy__sr">M.R.P. </span><s>₹499</s></span><span class="kc-buy__save">Save ₹100</span></span></label>
+        </div>
+        <div class="kc-buy__btns">
+          <button type="button" class="kc-buy__btn js-ajax-atc-btn" data-kc-add data-variant-id="47470320976108" data-quantity="1">Add To Cart</button>
+          <button type="button" class="kc-buy__btn kc-buy__btn--now" data-kc-now>Buy Now</button>
+        </div>
+        <p class="kc-buy__msg" role="status" hidden></p>
+      </section>
+      <script>
+      document.addEventListener('DOMContentLoaded',function(){
+        var box=document.querySelector('.kc-buy');if(!box){return;}
+        var radios=[].slice.call(box.querySelectorAll('input[type=radio]')), add=box.querySelector('[data-kc-add]'), now=box.querySelector('[data-kc-now]'), msg=box.querySelector('.kc-buy__msg');
+        var sticky=[].slice.call(document.querySelectorAll('#floating-pack-panel .pack-option'));
+        var picked=function(){return radios.filter(function(r){return r.checked;})[0].value;};
+        radios.forEach(function(r){r.addEventListener('change',function(){
+          add.setAttribute('data-variant-id',r.value);
+          sticky.forEach(function(o){if(o.getAttribute('data-variant-id')===r.value){o.click();}});
+        });});
+        sticky.forEach(function(o){o.addEventListener('click',function(){
+          var id=o.getAttribute('data-variant-id');
+          radios.forEach(function(r){r.checked=r.value===id;});add.setAttribute('data-variant-id',id);
+        });});
+        now.addEventListener('click',function(){
+          if(now.disabled){return;}
+          now.disabled=true;msg.hidden=true;
+          fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:Number(picked()),quantity:1}]})})
+            .then(function(r){if(!r.ok){throw new Error('add failed');}
+              if(/(^|\.)happi-planet\.com$/.test(location.hostname)){location.href='/checkout';}else{console.info('[local copy] Buy Now goes to checkout on the live store');now.disabled=false;}
+            })
+            .catch(function(){msg.textContent='Could not start checkout. Please try again.';msg.hidden=false;now.disabled=false;});
+        });
+        window.addEventListener('pageshow',function(e){if(e.persisted){now.disabled=false;}});
+      });
+      </script>
+
+
+            <details
+              class="product-info__desc product-info__desc--benefits"
+              
+                open
+
+            >
+              <summary class="product-info__desc-title">Effectively Cleaning</summary>
+              <div class="product-info__desc-body">
+                <ul class="product-info__benefits">
+                  
+                    <li class="product-info__benefit">
+                      
+                        <img src="https://www.happi-planet.com/cdn/shop/files/Minimal_Scrubbing_3333aba5-f280-4ca7-8359-119f004b6adf_40x.png?v=1768642300" alt="" width="40" height="40" loading="lazy">
+                      
+                      <span>Minimal Scrubbing</span>
+                    </li>
+                  
+                    <li class="product-info__benefit">
+                      
+                        <img src="https://www.happi-planet.com/cdn/shop/files/Shining_40x.png?v=1733900524" alt="" width="40" height="40" loading="lazy">
+                      
+                      <span>Restores Sparkling Shine</span>
+                    </li>
+                  
+                    <li class="product-info__benefit">
+                      
+                        <img src="https://www.happi-planet.com/cdn/shop/files/1._Tough_on_Grease_40x.png?v=1656398637" alt="" width="40" height="40" loading="lazy">
+                      
+                      <span>Tough on Grease	</span>
+                    </li>
+                  
+                </ul>
+              </div>
+            </details>
+
+          <div >
+            <style>
+  .page-width {
+    margin: 0 auto;
+  }
+  .ba_heading_section {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .ba_heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+  }
+  .bai_section {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 15px;
+    margin-bottom: 30px;
+  }
+  .bai_wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 20px;
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: fit-content;
+    justify-content: center;
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: .5rem 0;
+  }
+  .bai_card {
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    box-shadow: 0px 0px 8px 2px #00000020;
+    transition: all .3s;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .bai_card:hover {
+    box-shadow: 2px 2px 5px 2px #00000050;
+  }
+  .ba_image_section {
+    width: 400px;
+    height: 400px;
+    position: relative;
+  }
+  .ba_image_section p {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1;
+    color: #00605e;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: opacity 0.2s ease; /* 👈 add this */
+  }
+  .ba_image_section p.text_2 {
+    right: auto;
+    left: 15px;
+  }
+  .ba_image_section img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+  }
+  .ba_image_section .handel {
+    top: 50%;
+    width: 20px;
+    height: 42.64px;
+    aspect-ratio: 394 / 840;
+    margin: 0 0 0 -10px;
+    z-index: 2;
+    background: url("https://cdn.shopify.com/s/files/1/0258/9510/8711/files/handel-icon.png?v=1764857570");
+    background-size: 100%;
+    background-repeat: no-repeat;
+    position: absolute;
+    bottom: 0;
+    cursor: ew-resize;
+    transform: translateY(-50%);
+    /* helps touch dragging */
+    touch-action: none;
+  }
+  .resize {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .resize img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400px !important;
+    height: 400px !important;
+    max-width: none;
+    object-fit: cover;
+  }
+  @media (max-width: 768px) {
+    .ba_image_section {
+      width: 100%;
+      height: 100%;
+    }
+    .resize img {
+      width: unset !important;
+      height: 100% !important;
+    }
+    .page-width {
+      padding: 0;
+    }
+    .bai_wrapper {
+      padding: 16px 0;
+      gap: 10px;
+      justify-content: center;
+    }
+    .ba_heading {
+      font-size: 2rem;
+    }
+  }
+</style>
+<div class="ba_heading_section">
+  
+</div>
+
+  <div class="page-width bai_section">
+    <div class="bai_wrapper">
+
+            <div class="bai_card">
+              <div class="ba_image_section">
+                <p class="ba_overlay_lay_text">After</p>
+                <img src="https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783" alt="After" srcset="https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=352 352w, https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=832 832w, https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=1200 1200w, https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=1700 1700w" width="1700" height="2229" loading="lazy">
+
+                <p class="ba_overlay_text text_2">Before</p>
+                <div class="resize" style="width: 50%; border-right: 1px solid #000">
+                  <img src="https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784" alt="Before" srcset="https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=352 352w, https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=832 832w, https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=1200 1200w, https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=1700 1700w" width="1700" height="2229" loading="lazy">
+                </div>
+
+                <span class="handel" style="left: 50%"></span>
+              </div>
+              <div class="ba_sticky_product"></div>
+            </div>
+          
+    </div>
+  </div>
+
+<!-- 🔹 JS for drag functionality -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const sections = document.querySelectorAll('.ba_image_section');
+
+    sections.forEach(function (section) {
+      const resizeContainer = section.querySelector('.resize');
+      const handle = section.querySelector('.handel');
+      const beforeLabel = section.querySelector('.ba_overlay_text'); // Before (text_2)
+      const afterLabel = section.querySelector('.ba_overlay_lay_text'); // After
+      const beforeImg = resizeContainer ? resizeContainer.querySelector('img') : null;
+
+      if (!resizeContainer || !handle || !beforeLabel || !afterLabel || !beforeImg) return;
+
+      // Set the before image to match container dimensions
+      const updateImageSize = () => {
+        const rect = section.getBoundingClientRect();
+        beforeImg.style.width = rect.width + 'px';
+        beforeImg.style.height = rect.height + 'px';
+      };
+      updateImageSize();
+      window.addEventListener('resize', updateImageSize);
+
+      let isDragging = false;
+
+      // Fade labels near edges
+      function fadeLabels(percent) {
+        const leftEdge = 10;
+        const rightEdge = 90;
+
+        beforeLabel.style.opacity = percent <= leftEdge ? 0 : 1;
+        afterLabel.style.opacity = percent >= rightEdge ? 0 : 1;
+      }
+
+      function setPosition(clientX) {
+        const rect = section.getBoundingClientRect();
+        let x = clientX - rect.left;
+
+        // Allow full range from 0% to 100%
+        if (x < 0) x = 0;
+        if (x > rect.width) x = rect.width;
+
+        const percent = (x / rect.width) * 100;
+
+        resizeContainer.style.width = percent + '%';
+        handle.style.left = percent + '%';
+
+        fadeLabels(percent);
+      }
+
+      function onPointerDown(e) {
+        isDragging = true;
+        e.preventDefault();
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        setPosition(e.clientX);
+      }
+
+      function onPointerUp() {
+        isDragging = false;
+      }
+
+      handle.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+
+      let initialPercent = parseFloat(handle.style.left) || 50;
+      fadeLabels(initialPercent);
+    });
+  });
+</script>
+
+          </div>
+
+            <div
               class="prod__kc-fbt"
               data-kc-fbt
               data-offer2-total="37900"
@@ -6197,273 +6533,6 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
                 recalc();
               })();
             </script>
-
-            <details
-              class="product-info__desc product-info__desc--benefits"
-              
-                open
-
-            >
-              <summary class="product-info__desc-title">Effectively Cleaning</summary>
-              <div class="product-info__desc-body">
-                <ul class="product-info__benefits">
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="https://www.happi-planet.com/cdn/shop/files/Minimal_Scrubbing_3333aba5-f280-4ca7-8359-119f004b6adf_40x.png?v=1768642300" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Minimal Scrubbing</span>
-                    </li>
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="https://www.happi-planet.com/cdn/shop/files/Shining_40x.png?v=1733900524" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Restores Sparkling Shine</span>
-                    </li>
-                  
-                    <li class="product-info__benefit">
-                      
-                        <img src="https://www.happi-planet.com/cdn/shop/files/1._Tough_on_Grease_40x.png?v=1656398637" alt="" width="40" height="40" loading="lazy">
-                      
-                      <span>Tough on Grease	</span>
-                    </li>
-                  
-                </ul>
-              </div>
-            </details>
-
-          <div >
-            <style>
-  .page-width {
-    margin: 0 auto;
-  }
-  .ba_heading_section {
-    text-align: center;
-    margin-top: 10px;
-  }
-  .ba_heading {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #333;
-  }
-  .bai_section {
-    width: 100%;
-    overflow: hidden;
-    margin-top: 15px;
-    margin-bottom: 30px;
-  }
-  .bai_wrapper {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
-    gap: 20px;
-    width: -webkit-fit-content;
-    width: -moz-fit-content;
-    width: fit-content;
-    justify-content: center;
-    width: 100%;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-    padding: .5rem 0;
-  }
-  .bai_card {
-    display: flex;
-    flex-direction: column;
-    scroll-snap-align: start;
-    box-shadow: 0px 0px 8px 2px #00000020;
-    transition: all .3s;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .bai_card:hover {
-    box-shadow: 2px 2px 5px 2px #00000050;
-  }
-  .ba_image_section {
-    width: 400px;
-    height: 400px;
-    position: relative;
-  }
-  .ba_image_section p {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 1;
-    color: #00605e;
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: opacity 0.2s ease; /* 👈 add this */
-  }
-  .ba_image_section p.text_2 {
-    right: auto;
-    left: 15px;
-  }
-  .ba_image_section img {
-    width: 100%;
-    height: 100%;
-    -o-object-fit: cover;
-    object-fit: cover;
-  }
-  .ba_image_section .handel {
-    top: 50%;
-    width: 20px;
-    height: 42.64px;
-    aspect-ratio: 394 / 840;
-    margin: 0 0 0 -10px;
-    z-index: 2;
-    background: url("https://cdn.shopify.com/s/files/1/0258/9510/8711/files/handel-icon.png?v=1764857570");
-    background-size: 100%;
-    background-repeat: no-repeat;
-    position: absolute;
-    bottom: 0;
-    cursor: ew-resize;
-    transform: translateY(-50%);
-    /* helps touch dragging */
-    touch-action: none;
-  }
-  .resize {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 50%;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .resize img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 400px !important;
-    height: 400px !important;
-    max-width: none;
-    object-fit: cover;
-  }
-  @media (max-width: 768px) {
-    .ba_image_section {
-      width: 100%;
-      height: 100%;
-    }
-    .resize img {
-      width: unset !important;
-      height: 100% !important;
-    }
-    .page-width {
-      padding: 0;
-    }
-    .bai_wrapper {
-      padding: 16px 0;
-      gap: 10px;
-      justify-content: center;
-    }
-    .ba_heading {
-      font-size: 2rem;
-    }
-  }
-</style>
-<div class="ba_heading_section">
-  
-</div>
-
-  <div class="page-width bai_section">
-    <div class="bai_wrapper">
-
-            <div class="bai_card">
-              <div class="ba_image_section">
-                <p class="ba_overlay_lay_text">After</p>
-                <img src="https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783" alt="After" srcset="https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=352 352w, https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=832 832w, https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=1200 1200w, https://www.happi-planet.com/cdn/shop/files/After-07.jpg?v=1768978783&amp;width=1700 1700w" width="1700" height="2229" loading="lazy">
-
-                <p class="ba_overlay_text text_2">Before</p>
-                <div class="resize" style="width: 50%; border-right: 1px solid #000">
-                  <img src="https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784" alt="Before" srcset="https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=352 352w, https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=832 832w, https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=1200 1200w, https://www.happi-planet.com/cdn/shop/files/Before-07.jpg?v=1768978784&amp;width=1700 1700w" width="1700" height="2229" loading="lazy">
-                </div>
-
-                <span class="handel" style="left: 50%"></span>
-              </div>
-              <div class="ba_sticky_product"></div>
-            </div>
-          
-    </div>
-  </div>
-
-<!-- 🔹 JS for drag functionality -->
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const sections = document.querySelectorAll('.ba_image_section');
-
-    sections.forEach(function (section) {
-      const resizeContainer = section.querySelector('.resize');
-      const handle = section.querySelector('.handel');
-      const beforeLabel = section.querySelector('.ba_overlay_text'); // Before (text_2)
-      const afterLabel = section.querySelector('.ba_overlay_lay_text'); // After
-      const beforeImg = resizeContainer ? resizeContainer.querySelector('img') : null;
-
-      if (!resizeContainer || !handle || !beforeLabel || !afterLabel || !beforeImg) return;
-
-      // Set the before image to match container dimensions
-      const updateImageSize = () => {
-        const rect = section.getBoundingClientRect();
-        beforeImg.style.width = rect.width + 'px';
-        beforeImg.style.height = rect.height + 'px';
-      };
-      updateImageSize();
-      window.addEventListener('resize', updateImageSize);
-
-      let isDragging = false;
-
-      // Fade labels near edges
-      function fadeLabels(percent) {
-        const leftEdge = 10;
-        const rightEdge = 90;
-
-        beforeLabel.style.opacity = percent <= leftEdge ? 0 : 1;
-        afterLabel.style.opacity = percent >= rightEdge ? 0 : 1;
-      }
-
-      function setPosition(clientX) {
-        const rect = section.getBoundingClientRect();
-        let x = clientX - rect.left;
-
-        // Allow full range from 0% to 100%
-        if (x < 0) x = 0;
-        if (x > rect.width) x = rect.width;
-
-        const percent = (x / rect.width) * 100;
-
-        resizeContainer.style.width = percent + '%';
-        handle.style.left = percent + '%';
-
-        fadeLabels(percent);
-      }
-
-      function onPointerDown(e) {
-        isDragging = true;
-        e.preventDefault();
-      }
-
-      function onPointerMove(e) {
-        if (!isDragging) return;
-        setPosition(e.clientX);
-      }
-
-      function onPointerUp() {
-        isDragging = false;
-      }
-
-      handle.addEventListener('pointerdown', onPointerDown);
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
-      window.addEventListener('pointercancel', onPointerUp);
-
-      let initialPercent = parseFloat(handle.style.left) || 50;
-      fadeLabels(initialPercent);
-    });
-  });
-</script>
-
-          </div>
 
             <details
               class="product-info__desc product-info__desc--benefits"
@@ -9006,8 +9075,8 @@ Each product comes in a bottle which is made from 100% recycled plastic that&#39
       }
 
       options.forEach(function (opt) {
-        opt.addEventListener('click', function () {
-          applyOption(opt, true);
+        opt.addEventListener('click', function (e) {
+          applyOption(opt, e.isTrusted); /* CHANGE 5: false when set from the pack selector in the page */
           setOpen(false);
         });
       });
