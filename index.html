@@ -3367,16 +3367,21 @@ Line 1075:16 Unexpected "{"
   .kc-buy__opt input:checked + .kc-buy__box { background: #eef6f3; box-shadow: inset 0 0 0 2px #006056; }
   .kc-buy__opt input:checked + .kc-buy__box .kc-buy__name { color: #006056; font-weight: 700; }
   .kc-buy__opt input:focus-visible + .kc-buy__box { outline: 2px solid #006056; outline-offset: 2px; }
-  .kc-buy__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-  .kc-buy__btn { min-height: 50px; padding: 12px 10px; border: 2px solid #006056; border-radius: 12px; background: #006056; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
-  .kc-buy__btn:hover { background: #004a42; border-color: #004a42; }
-  .kc-buy__btn--now { background: #fff; color: #006056; }
-  .kc-buy__btn--now:hover { background: #eef6f3; border-color: #006056; }
+  /* same flat green pill as the sticky bar. Buy Now is the main button */
+  .kc-buy__btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; margin-top: 12px; }
+  .kc-buy__btn { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 8px; border: 0; border-radius: 50px; background: #006056; color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .2s ease; }
+  .kc-buy__btn--add { background: #eef6f3; box-shadow: inset 0 0 0 1.5px #006056; color: #006056; } /* same as the selected pack card */
+  @media (hover: hover) { .kc-buy__btn:hover { background: #004a42; } .kc-buy__btn--add:hover { background: #dcece6; } }
   .kc-buy__btn:focus-visible { outline: 2px solid #006056; outline-offset: 3px; }
-  .kc-buy__btn:disabled { opacity: .6; cursor: default; }
+  .kc-buy__btn:disabled { cursor: default; }
+  .kc-buy__btn::after { content: ""; position: absolute; inset: 0; width: 20px; height: 20px; margin: auto; border: 2.5px solid currentColor; border-top-color: transparent; border-radius: 50%; opacity: 0; }
+  .kc-buy__btn.is-loading .kc-buy__in { opacity: 0; }
+  .kc-buy__btn.is-loading::after { opacity: 1; animation: kc-buy-spin .7s linear infinite; }
+  @keyframes kc-buy-spin { to { transform: rotate(360deg); } }
   .kc-buy__msg { margin: 8px 0 0; font-size: 13px; color: #b3261e; }
+  @media (max-width: 379px) { .kc-buy__btn { font-size: 15px; } }
   @media (max-width: 359px) { .kc-buy__box { padding: 10px 9px; } .kc-buy__price { font-size: 18px; } }
-  @media (min-width: 769px) { .kc-buy__box { padding: 13px 16px 14px; } .kc-buy__name { font-size: 14px; } .kc-buy__btn { min-height: 54px; } }
+  @media (min-width: 769px) { .kc-buy__box { padding: 13px 16px 14px; } .kc-buy__name { font-size: 14px; } .kc-buy__btn { min-height: 50px; } }
   /* === END CHANGE 5 === */
   @media (min-width: 769px) {
     .product-gallery__wishlist {
@@ -5892,8 +5897,8 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
           <label class="kc-buy__opt"><input type="radio" name="kc-buy-pack" value="46841464291564"><span class="kc-buy__box"><span class="kc-buy__name">1.5L</span><span class="kc-buy__price">₹399</span><span class="kc-buy__mrp"><span class="kc-buy__sr">M.R.P. </span><s>₹499</s></span><span class="kc-buy__save">Save ₹100</span></span></label>
         </div>
         <div class="kc-buy__btns">
-          <button type="button" class="kc-buy__btn js-ajax-atc-btn" data-kc-add data-variant-id="47470320976108" data-quantity="1">Add To Cart</button>
-          <button type="button" class="kc-buy__btn kc-buy__btn--now" data-kc-now>Buy Now</button>
+          <button type="button" class="kc-buy__btn kc-buy__btn--add js-ajax-atc-btn" data-kc-add data-variant-id="47470320976108" data-quantity="1"><span class="kc-buy__in">Add To Cart</span></button>
+          <button type="button" class="kc-buy__btn" data-kc-now><span class="kc-buy__in">Buy Now</span></button>
         </div>
         <p class="kc-buy__msg" role="status" hidden></p>
       </section>
@@ -5913,14 +5918,14 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
         });});
         now.addEventListener('click',function(){
           if(now.disabled){return;}
-          now.disabled=true;msg.hidden=true;
+          now.disabled=true;now.classList.add('is-loading');msg.hidden=true;
           fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:Number(picked()),quantity:1}]})})
             .then(function(r){if(!r.ok){throw new Error('add failed');}
-              if(/(^|\.)happi-planet\.com$/.test(location.hostname)){location.href='/checkout';}else{console.info('[local copy] Buy Now goes to checkout on the live store');now.disabled=false;}
+              if(/(^|\.)happi-planet\.com$/.test(location.hostname)){location.href='/checkout';}else{console.info('[local copy] Buy Now goes to checkout on the live store');now.disabled=false;now.classList.remove('is-loading');}
             })
-            .catch(function(){msg.textContent='Could not start checkout. Please try again.';msg.hidden=false;now.disabled=false;});
+            .catch(function(){msg.textContent='Could not start checkout. Please try again.';msg.hidden=false;now.disabled=false;now.classList.remove('is-loading');});
         });
-        window.addEventListener('pageshow',function(e){if(e.persisted){now.disabled=false;}});
+        window.addEventListener('pageshow',function(e){if(e.persisted){now.disabled=false;now.classList.remove('is-loading');}});
       });
       </script>
 
